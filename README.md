@@ -91,6 +91,7 @@ then **only 1,000 documents are randomly sampled from each source**
 (`data_pipeline/fine_tune_data/2_process.ipynb`) and
 converted into instruction-style Q&A pairs, for a combined fine-tuning
 set of ~5,000 examples. 
+
 ------------------------------------------------------------------------
 
 # Model Fine-Tuning
