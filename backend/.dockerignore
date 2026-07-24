@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter notebooks
+test.ipynb
+
+# Virtual environments
+venv/
+.venv/
+
+# Git
+.git
+.gitignore
+
+# IDE files
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: virtualdoc-backend
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: virtualdoc-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+
+# docker compose build

@@ -1,0 +1,24 @@
+# env files (contain real credentials, never commit)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# python
+__pycache__/
+*.pyc
+
+# jupyter
+.ipynb_checkpoints/
+
+# generated data/model artifacts (data_pipeline notebooks)
+data_pipeline/*/raw/
+data_pipeline/*/processed/
+data_pipeline/*/base_model/
+data_pipeline/*/model/
+data_pipeline/*/merged_model/
+*.tar.gz
+model_data_uri.txt
+
+# os
+.DS_Store
