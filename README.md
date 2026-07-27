@@ -77,13 +77,27 @@ Amazon Bedrock Knowledge Base for retrieval at query time.
 
 ## Fine-Tuning Sources
 
-  Source          Hugging Face Dataset                     Used For
-  --------------- ----------------------------------------- ------------
-  MedQuAD         keivalya/MedQuad-MedicalQnADataset       Fine-tuning
-  MedDialog       UCSD26/medical_dialog (processed.en)     Fine-tuning
-  PubMedQA        pubmed_qa (pqa_labeled)                  Fine-tuning
-  MedMCQA         medmcqa                                  Fine-tuning
-  HealthSearchQA  ruslanmv/ai-medical-chatbot               Fine-tuning
+## Fine-tuning Datasets
+
+- **MedQuAD**
+  - **Hugging Face:** `keivalya/MedQuad-MedicalQnADataset`
+  - **Purpose:** Fine-tuning
+
+- **MedDialog**
+  - **Hugging Face:** `UCSD26/medical_dialog` (`processed.en`)
+  - **Purpose:** Fine-tuning
+
+- **PubMedQA**
+  - **Hugging Face:** `pubmed_qa` (`pqa_labeled`)
+  - **Purpose:** Fine-tuning
+
+- **MedMCQA**
+  - **Hugging Face:** `medmcqa`
+  - **Purpose:** Fine-tuning
+
+- **HealthSearchQA**
+  - **Hugging Face:** `ruslanmv/ai-medical-chatbot`
+  - **Purpose:** Fine-tuning
 
 Each source is downloaded in full and saved locally
 (`data_pipeline/fine_tune_data/1_download.ipynb`),
@@ -99,15 +113,15 @@ set of ~5,000 examples.
 The generation model is `google/gemma-2-2b-it`, fine-tuned with QLoRA
 on an Amazon SageMaker training job.
 
-  Setting                Value
-  ---------------------- ----------------------------------
-  Base model             google/gemma-2-2b-it
-  Method                 QLoRA (4-bit NF4 quantization)
-  LoRA rank / alpha       16 / 32
-  LoRA target modules    q_proj, k_proj, v_proj, o_proj
-  Trainer                TRL `SFTTrainer`
-  Training data          ~5,000 instruction-formatted examples (1,000 sampled per source, 5 sources)
-  Epochs                 1
+## Fine-tuning Configuration
+
+- **Base Model:** `google/gemma-2-2b-it`
+- **Method:** QLoRA (4-bit NF4 quantization)
+- **LoRA Rank / Alpha:** 16 / 32
+- **Target Modules:** `q_proj`, `k_proj`, `v_proj`, `o_proj`
+- **Trainer:** TRL `SFTTrainer`
+- **Training Data:** ~5,000 instruction-formatted examples (1,000 sampled from each of five medical datasets)
+- **Epochs:** 1
 
 After training, the LoRA adapter is merged into the base model
 (`data_pipeline/fine_tune_data/6_merge_and_upload.ipynb`) and deployed
@@ -224,13 +238,13 @@ Deploy to SageMaker Real-Time Endpoint (7_deploy.ipynb)
 
 # AWS Services Used
 
-  AWS Service                          Purpose
-  ------------------------------------ ---------------------------------
-  Amazon Bedrock Knowledge Bases       Semantic retrieval
-  Amazon SageMaker Training Jobs       QLoRA fine-tuning
-  Amazon SageMaker Endpoints           Real-time model inference
-  AWS IAM                              Secure permissions
-  Amazon S3                            Dataset and model artifact storage
+## AWS Services
+
+- **Amazon Bedrock Knowledge Bases** – Semantic retrieval over medical knowledge sources.
+- **Amazon SageMaker Training Jobs** – QLoRA fine-tuning of the Gemma 2B model.
+- **Amazon SageMaker Endpoints** – Real-time inference for the fine-tuned model.
+- **Amazon S3** – Storage for datasets, training data, and model artifacts.
+- **AWS IAM** – Secure access control and permissions management.
 
 ------------------------------------------------------------------------
 
