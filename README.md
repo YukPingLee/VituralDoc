@@ -62,13 +62,13 @@ than either approach alone.
 The knowledge base and fine-tuning dataset are built from separate
 sets of public medical corpora.
 
-## Retrieval Sources
+## Retrieval Knowledge Sources
 
-  Source            Content                                        Used For
-  ----------------- ---------------------------------------------- ------------------------
-  DailyMed          FDA prescription drug labeling (SPL) documents Retrieval
-  MedlinePlus       Consumer health topic summaries (NIH/NLM)      Retrieval
-  PubMed Central    Open-access biomedical literature               Retrieval
+| Source | Content | Purpose |
+|--------|----------|---------|
+| **DailyMed** | FDA prescription drug labeling (Structured Product Labels, SPL) | Retrieval |
+| **MedlinePlus** | Consumer health information from the U.S. National Library of Medicine | Retrieval |
+| **PubMed Central (PMC)** | Open-access biomedical research articles | Retrieval |
 
 Raw sources are downloaded, randomly sampled to 2,000 documents per
 source, and converted to plain text
